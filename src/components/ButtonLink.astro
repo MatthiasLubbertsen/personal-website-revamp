@@ -1,0 +1,33 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary";
+}
+
+const { href, variant = "primary" } = Astro.props;
+---
+
+<style>
+    .button-link {
+        display: inline-block;
+        padding: 14px 28px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .button-link--primary {
+        background: var(--accent);
+        color: var(--background);
+    }
+
+    .button-link--secondary {
+        background: var(--background);
+        border: 1px solid var(--muted);
+        color: var(--text);
+    }
+</style>
+
+<a class:list={["button-link", `button-link--${variant}`]} href={href}>
+    <slot/>
+</a>

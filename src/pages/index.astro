@@ -1,4 +1,5 @@
 ---
+import ButtonLink from "../components/ButtonLink.astro";
 import "../styles/global.css";
 ---
 
@@ -40,18 +41,7 @@ import "../styles/global.css";
 
             p {
                 margin-bottom: 2%;
-            }
-
-
-
-            button.gallery {
-                background-color: var(--accent);
-                color: var(--background);
-            }
-
-            button.contact {
-                background-color: var(--background);
-                border: 1px solid var(--muted);
+                color: var(--muted);
             }
         </style>
     </head>
@@ -60,12 +50,8 @@ import "../styles/global.css";
         <h1>Matthias Lubbertsen</h1>
         <p>Photography, code and chaos.</p>
         <div class="actions">
-            <a href="gallery">
-                <button class="gallery">View the gallery</button>
-            </a>
-            <a href="contact">
-                <button class="contact">Contact me</button>
-            </a>
+            <ButtonLink href="gallery">View the gallery</ButtonLink>
+            <ButtonLink href="contact" variant="secondary">Contact me</ButtonLink>
         </div>
     </body>
 </html>

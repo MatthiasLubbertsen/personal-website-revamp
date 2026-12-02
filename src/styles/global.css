@@ -17,14 +17,3 @@ body {
 button, input, select, textarea {
   font: inherit;
 }
-
-button {
-    border: none;
-    background-color: var(--accent);
-    padding: 14px 28px;
-    border-radius: 8px;
-    color: var(--text);
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-}

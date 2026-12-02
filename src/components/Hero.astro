@@ -1,0 +1,33 @@
+---
+import ButtonLink from "./ButtonLink.astro";
+---
+
+<style>
+    h1 {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 9vh;
+        font-weight: 400;
+        margin-bottom: 0;
+    }
+
+    p {
+        margin-bottom: 2%;
+        color: var(--muted);
+    }
+    .actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+    }
+</style>
+
+<h1>Matthias Lubbertsen</h1>
+<p>Photography, code and chaos.</p>
+<div class="actions">
+    <ButtonLink href="gallery">View the gallery</ButtonLink>
+    <ButtonLink href="contact" variant="secondary">
+        Contact me
+    </ButtonLink>
+</div>

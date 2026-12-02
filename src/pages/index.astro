@@ -1,5 +1,6 @@
 ---
 import ButtonLink from "../components/ButtonLink.astro";
+import Hero from "../components/Hero.astro";
 import "../styles/global.css";
 ---
 
@@ -29,29 +30,16 @@ import "../styles/global.css";
 
             .nav {
             }
-
-            h1 {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                font-size: 9vh;
-                font-weight: 400;
-                margin-bottom: 0;
-            }
-
-            p {
-                margin-bottom: 2%;
-                color: var(--muted);
-            }
         </style>
     </head>
     <body>
         <div class="nav"></div>
-        <h1>Matthias Lubbertsen</h1>
+        <!-- <h1>Matthias Lubbertsen</h1>
         <p>Photography, code and chaos.</p>
         <div class="actions">
             <ButtonLink href="gallery">View the gallery</ButtonLink>
             <ButtonLink href="contact" variant="secondary">Contact me</ButtonLink>
-        </div>
+        </div> -->
+        <Hero></Hero>
     </body>
 </html>

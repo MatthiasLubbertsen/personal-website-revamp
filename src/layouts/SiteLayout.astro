@@ -4,11 +4,13 @@ import "../styles/global.css";
 
 interface Props {
   title?: string;
+  home?: boolean;
 }
 
-const { title } = Astro.props;
+const { title, home = false } = Astro.props;
 const siteName = "Matthias Lubbertsen";
 const fullTitle = title ? `${title} - ${siteName}` : siteName; 
+
 
 ---
 
@@ -21,7 +23,7 @@ const fullTitle = title ? `${title} - ${siteName}` : siteName;
     <title>{fullTitle}</title>
   </head>
   <body>
-      <Nav />
+      <Nav overlay={home}></Nav>
     <slot />
   </body>
 </html>

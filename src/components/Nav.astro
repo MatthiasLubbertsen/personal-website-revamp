@@ -1,6 +1,13 @@
 ---
 import "../styles/global.css";
+
+interface Props {
+	overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+
 ---
 <style>
     .nav {
@@ -11,6 +18,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
         width: 100%;
         padding: 2rem 5vw;
         border-bottom: 1px solid var(--muted);
+    }
+
+    .nav--overlay {
         position: absolute;
         top: 0;
         left: 0;
@@ -39,7 +49,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
     }
 </style>
 
-<header class="nav">
+<header class:list={["nav", { "nav--overlay": overlay }]}>
     <a class="name" href="/">matthias</a>
     <nav class="links" aria-label="Main navigation">
         <a aria-current={currentPath === "/" ? "page" : undefined} href="/">Home</a>

@@ -1,0 +1,50 @@
+---
+import "../styles/global.css";
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+<style>
+    .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 2rem 5vw;
+        border-bottom: 1px solid var(--muted);
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 10;
+    }
+
+    .links {
+        display: flex;
+        gap: 10px;
+    }
+
+    .name, .links a {
+        text-decoration: none;
+    }
+
+    .name {
+        color: var(--text);
+    }
+
+    .links a {
+        color: var(--muted);
+    }
+
+    .links a[aria-current="page"] {
+        color: var(--text);
+    }
+</style>
+
+<header class="nav">
+    <a class="name" href="/">matthias</a>
+    <nav class="links" aria-label="Main navigation">
+        <a aria-current={currentPath === "/" ? "page" : undefined} href="/">Home</a>
+        <a aria-current={currentPath === "/gallery" ? "page" : undefined} href="/gallery/">Gallery</a>
+        <a aria-current={currentPath === "/blog" ? "page" : undefined} href="/blog/">Blog</a>
+        <a aria-current={currentPath === "/contact" ? "page" : undefined} href="/contact/">Contact</a>
+    </nav>
+</header>

@@ -1,45 +1,19 @@
 ---
-import ButtonLink from "../components/ButtonLink.astro";
 import Hero from "../components/Hero.astro";
-import "../styles/global.css";
+import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <link rel="icon" href="/favicon.ico" />
-        <meta name="viewport" content="width=device-width" />
-        <meta name="generator" content={Astro.generator} />
-        <title>Matthias Lubbertsen</title>
-        <style>
-            body {
-                min-height: 100vh;
-                margin: 0;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                text-align: center;
-            }
-
-            .actions {
-                display: flex;
-                gap: 1rem;
-                justify-content: center;
-            }
-
-            .nav {
-            }
-        </style>
-    </head>
-    <body>
-        <div class="nav"></div>
-        <!-- <h1>Matthias Lubbertsen</h1>
-        <p>Photography, code and chaos.</p>
-        <div class="actions">
-            <ButtonLink href="gallery">View the gallery</ButtonLink>
-            <ButtonLink href="contact" variant="secondary">Contact me</ButtonLink>
-        </div> -->
-        <Hero></Hero>
-    </body>
-</html>
+<style>
+    body {
+        min-height: 100vh;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+</style>
+<SiteLayout>
+    <Hero />
+</SiteLayout>

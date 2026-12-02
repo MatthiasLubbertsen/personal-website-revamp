@@ -1,16 +1,71 @@
 ---
+import "../styles/global.css";
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>Matthias Lubbertsen</title>
+        <style>
+            body {
+                min-height: 100vh;
+                margin: 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+            }
+
+            .actions {
+                display: flex;
+                gap: 1rem;
+                justify-content: center;
+            }
+
+            .nav {
+            }
+
+            h1 {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 9vh;
+                font-weight: 400;
+                margin-bottom: 0;
+            }
+
+            p {
+                margin-bottom: 2%;
+            }
+
+
+
+            button.gallery {
+                background-color: var(--accent);
+                color: var(--background);
+            }
+
+            button.contact {
+                background-color: var(--background);
+                border: 1px solid var(--muted);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="nav"></div>
+        <h1>Matthias Lubbertsen</h1>
+        <p>Photography, code and chaos.</p>
+        <div class="actions">
+            <a href="gallery">
+                <button class="gallery">View the gallery</button>
+            </a>
+            <a href="contact">
+                <button class="contact">Contact me</button>
+            </a>
+        </div>
+    </body>
 </html>

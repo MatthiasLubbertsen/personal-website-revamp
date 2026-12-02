@@ -1,0 +1,30 @@
+:root {
+    --background: #1a1714;
+    --surface: #26211c;
+    --text: #f2ede4;
+    --muted: #9d9488;
+    --accent: #e0874a;
+    --font: "Lexend";
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: var(--font);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+    border: none;
+    background-color: var(--accent);
+    padding: 14px 28px;
+    border-radius: 8px;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}

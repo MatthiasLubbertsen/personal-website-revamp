@@ -1,6 +1,6 @@
 ---
-import Hero from "../components/Hero.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import ButtonLink from "../components/ButtonLink.astro";
 ---
 
 <style>
@@ -17,11 +17,41 @@ import SiteLayout from "../layouts/SiteLayout.astro";
         align-items: center;
         justify-content: center;
     }
+
+        h1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 9vh;
+            font-weight: 400;
+            margin-bottom: 0;
+        }
+    
+        p {
+            margin-bottom: 2%;
+            color: var(--muted);
+            font-size: 4vh;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
 </style>
 <SiteLayout home>
     <div class="home-page">
         <main class="hero-area">
-            <Hero />
+
+            
+            <h1>Matthias Lubbertsen</h1>
+            <p>Hello</p>
+            <div class="actions">
+                <ButtonLink href="gallery">View the gallery</ButtonLink>
+                <ButtonLink href="contact" variant="secondary">
+                    Contact me
+                </ButtonLink>
+            </div>
         </main>
     </div>
 </SiteLayout>

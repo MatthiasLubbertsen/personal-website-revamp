@@ -1,11 +1,13 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+
+import { Image } from 'astro:assets'
 ---
 
 <style>
     .wrapper {
         display: flex;
-        height: calc(100vh - 5.25rem);
+        height: calc(100dvh - 5rem);
     }
     .photo,
     .about {
@@ -53,10 +55,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 <SiteLayout>
     <main class="wrapper">
         <div class="photo">
-            <img
-                src="https://picsum.photos/1400/1600.webp"
-                alt="Lorem Picsum photo"
-            />
+            <Image src="https://picsum.photos/id/719/1400/1700.webp" alt="houses, one of matthias's photos" width={1400} height={1700}/>
         </div>
         <div class="about">
             <div class="header">

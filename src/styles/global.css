@@ -21,6 +21,10 @@ button, input, select, textarea {
   font: inherit;
 }
 
+a {
+    color: var(--muted)
+}
+
 ::selection {
     background-color: var(--surface);
     color: var(--muted);

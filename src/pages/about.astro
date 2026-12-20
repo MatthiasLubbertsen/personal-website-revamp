@@ -1,15 +1,5 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-
-const birthday = new Date("2012-02-02");
-const today = new Date();
-
-const age = today.getFullYear() - birthday.getFullYear() -
-  (today < new Date(today.getFullYear(), birthday.getMonth(), birthday.getDate()) ? 1 : 0); // tbf ai generated this line and I don't get piece of it
-
-// placeholders
-const hackatime_hours = "255"
-const tickets = "16.000"
 ---
 
 <style>
@@ -44,6 +34,20 @@ const tickets = "16.000"
     .about .content {
         color: var(--muted);
     }
+
+    .stats {
+        /*border: 1px solid var(--surface);
+        border-radius: 5px;*/
+        /*margin: 20px;*/
+        /*padding: 10px 20px 10px 20px;*/
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .stats .stat h2 {
+        color: var(--accent);
+    }
 </style>
 
 <SiteLayout>
@@ -60,7 +64,7 @@ const tickets = "16.000"
                     <h1>Hi, I'm Matthias :)</h1>
                 </div>
                 <div class="iam">
-                    I am a {age} y.o. coder from the Netherlands.
+                    I am a <span class="age">14</span> y.o. coder from the Netherlands.
                 </div>
             </div>
             <div class="content">
@@ -73,11 +77,50 @@ const tickets = "16.000"
                     occaecat aute sit voluptate cupidatat consequat elit labore
                     et cillum enim.
                 </p>
+                <p>                    
+                    Qui consequat non ipsum pariatur cupidatat mollit mollit commodo proident ex sit cillum voluptate. Eiusmod occaecat Lorem dolore minim tempor esse. Consectetur veniam cillum sunt laboris occaecat. Nostrud et aliqua veniam. Nisi sunt consequat dolor ex quis.
+                </p>
             </div>
             <div class="stats">
-                <div class="hours">{hackatime_hours}</div>
-                <div class="tickets">{tickets}</div>
+                <div class="stat hours">
+                    <h2>loading...</h2>
+                    <p>
+                        coded on&nbsp;
+                        <a href="https://hackatime.hackclub.com">Hackatime</a>
+                    </p>
+                </div>
+                <div class="stat tickets">
+                    <h2>loading...</h2>
+                    <p>
+                        support tickets resolved for&nbsp;
+                        <a href="https://hackclub.com/programs">
+                            Hack Club programs
+                        </a>
+                    </p>
+                </div>
+                <div class="stat messages">
+                    <h2>loading...</h2>
+                    <p>
+                        messages sent in the&nbsp;
+                        <a href="https://hackclub.com">Hack Club</a>&nbsp;
+                        <a href="https://slack.hackclub.com">Slack</a>
+                    </p>
+                </div>
             </div>
         </div>
     </main>
 </SiteLayout>
+
+<script>
+    const hours = await fetch("https://api.matthiaz.dev/hackatime").then((r) => r.json());
+    const tickets = await fetch("https://api.matthiaz.dev/nephthys").then((r) => r.json());
+    const messages = await fetch("https://api.matthiaz.dev/slack/total").then((r) => r.json());
+
+    const age = await fetch("https://api.matthiaz.dev/age").then((r) => r.json())
+
+    document.querySelector(".hours h2").textContent = hours.text;
+    document.querySelector(".tickets h2").textContent = `${tickets.total}+`;
+    document.querySelector(".messages h2").innerHTML = messages.count;
+
+    document.querySelector(".age").textContent = age.age;
+</script>

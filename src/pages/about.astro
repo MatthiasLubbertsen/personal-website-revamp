@@ -117,9 +117,9 @@ import { Image } from 'astro:assets'
 
     const age = await fetch("https://api.matthiaz.dev/age").then((r) => r.json())
 
-    document.querySelector(".hours h2").textContent = hours.text;
-    document.querySelector(".tickets h2").textContent = `${tickets.total}+`;
-    document.querySelector(".messages h2").innerHTML = messages.count;
+    document.querySelector(".hours h2")!.textContent = hours.text;
+    document.querySelector(".tickets h2")!.textContent = `${tickets.total}+`;
+    document.querySelector(".messages h2")!.innerHTML = messages.count;
 
-    document.querySelector(".age").textContent = age.age;
+    document.querySelector(".age")!.textContent = age.age;
 </script>

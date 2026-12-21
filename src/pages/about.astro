@@ -119,7 +119,7 @@ import { Image } from 'astro:assets'
 
     document.querySelector(".hours h2")!.textContent = hours.text;
     document.querySelector(".tickets h2")!.textContent = `${tickets.total}+`;
-    document.querySelector(".messages h2")!.innerHTML = messages.count;
+    document.querySelector(".messages h2")!.innerHTML = messages.formatted;
 
     document.querySelector(".age")!.textContent = age.age;
 </script>

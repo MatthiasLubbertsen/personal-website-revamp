@@ -6,6 +6,9 @@ on:
     tags: ["v*"]
   pull_request:
     branches: ["main"]
+  # nightly rebuild so build-time data (stats etc.) stays fresh. times are UTC.
+  schedule:
+    - cron: "17 2 * * *"
   workflow_dispatch:
 
 permissions:

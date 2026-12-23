@@ -23,9 +23,7 @@ import { Image } from 'astro:assets'
     }
 
     .about {
-        margin-left: 10vh;
-        margin-top: 10vh;
-        margin-right: 10vh;
+        margin: clamp(1rem, 5vw, 4rem);
     }
 
     .about .header .greeting h1 {
@@ -38,10 +36,6 @@ import { Image } from 'astro:assets'
     }
 
     .stats {
-        /*border: 1px solid var(--surface);
-        border-radius: 5px;*/
-        /*margin: 20px;*/
-        /*padding: 10px 20px 10px 20px;*/
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 20px;

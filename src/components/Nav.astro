@@ -19,6 +19,8 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
         padding: 0 5vw;
         border-bottom: 2px solid var(--surface);
         height: 5rem;
+        background: color-mix(in srgb, var(--background) 70%, transparent);
+        backdrop-filter: blur(5px);
     }
 
     .nav--overlay {

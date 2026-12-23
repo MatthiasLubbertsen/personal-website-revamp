@@ -5,6 +5,7 @@
     --muted: #9d9488;
     --accent: #e0874a;
     --font: "Lexend";
+    --space: clamp(1rem, 5vw, 4rem);
 }
 
 body {

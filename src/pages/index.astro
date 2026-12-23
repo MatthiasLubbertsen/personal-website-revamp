@@ -1,6 +1,18 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import ButtonLink from "../components/ButtonLink.astro";
+
+import { getCollection } from "astro:content";
+const photos = await getCollection("photos");
+import { getImage } from "astro:assets"
+
+const randomPhoto = photos[Math.floor(Math.random() * photos.length)];
+
+const bg = await getImage ({
+  src: randomPhoto.data.image,
+  width: 1920,
+  format: "webp"
+});
 ---
 
 <style>
@@ -16,6 +28,9 @@ import ButtonLink from "../components/ButtonLink.astro";
         flex-direction: column;
         align-items: center;
         justify-content: center;
+        background-size: cover;
+        background-position: center;
+    
     }
 
     h1 {
@@ -41,7 +56,7 @@ import ButtonLink from "../components/ButtonLink.astro";
 </style>
 <SiteLayout home>
     <div class="home-page">
-        <main class="hero-area">
+        <main class="hero-area" style={`background-image: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), url(${bg.src})`}>
             <h1>Matthias Lubbertsen</h1>
             <p>Hello</p>
             <div class="actions">

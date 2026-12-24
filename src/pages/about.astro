@@ -2,6 +2,10 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 
 import { Image } from 'astro:assets'
+
+const hours = await fetch("https://api.matthiaz.dev/hackatime").then((r) => r.json());
+const tickets = await fetch("https://api.matthiaz.dev/nephthys").then((r) => r.json());
+const messages = await fetch("https://api.matthiaz.dev/slack/total").then((r) => r.json());
 ---
 
 <style>
@@ -57,7 +61,7 @@ import { Image } from 'astro:assets'
                     <h1>Hi, I'm Matthias :)</h1>
                 </div>
                 <div class="iam">
-                    I am a <span class="age">14</span> y.o. coder from the Netherlands.
+                    I am a teenage coder from the Netherlands.
                 </div>
             </div>
             <div class="content">
@@ -75,15 +79,8 @@ import { Image } from 'astro:assets'
                 </p>
             </div>
             <div class="stats">
-                <div class="stat hours">
-                    <h2>loading...</h2>
-                    <p>
-                        coded on&nbsp;
-                        <a href="https://hackatime.hackclub.com">Hackatime</a>
-                    </p>
-                </div>
                 <div class="stat tickets">
-                    <h2>loading...</h2>
+                    <h2>{tickets.total}+</h2>
                     <p>
                         support tickets resolved for&nbsp;
                         <a href="https://hackclub.com/programs">
@@ -91,8 +88,15 @@ import { Image } from 'astro:assets'
                         </a>
                     </p>
                 </div>
+                <div class="stat hours">
+                    <h2>{hours.h}h+</h2>
+                    <p>
+                        coded on&nbsp;
+                        <a href="https://hackatime.hackclub.com">Hackatime</a>
+                    </p>
+                </div>
                 <div class="stat messages">
-                    <h2>loading...</h2>
+                    <h2>{messages.formatted}+</h2>
                     <p>
                         messages sent in the&nbsp;
                         <a href="https://hackclub.com">Hack Club</a>&nbsp;
@@ -105,15 +109,9 @@ import { Image } from 'astro:assets'
 </SiteLayout>
 
 <script>
-    const hours = await fetch("https://api.matthiaz.dev/hackatime").then((r) => r.json());
-    const tickets = await fetch("https://api.matthiaz.dev/nephthys").then((r) => r.json());
-    const messages = await fetch("https://api.matthiaz.dev/slack/total").then((r) => r.json());
 
-    const age = await fetch("https://api.matthiaz.dev/age").then((r) => r.json())
 
-    document.querySelector(".hours h2")!.textContent = hours.text;
-    document.querySelector(".tickets h2")!.textContent = `${tickets.total}+`;
-    document.querySelector(".messages h2")!.innerHTML = messages.formatted;
-
-    document.querySelector(".age")!.textContent = age.age;
+    // document.querySelector(".hours h2")!.textContent = hours.text;
+    // document.querySelector(".tickets h2")!.textContent = `${tickets.total}+`;
+    // document.querySelector(".messages h2")!.innerHTML = messages.formatted;
 </script>

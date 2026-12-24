@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/lexend": "^5.3.1",
     "astro": "^7.4.14",
     "better-justified-layout": "^1.0.0"
   }

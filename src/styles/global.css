@@ -4,8 +4,8 @@
     --text: #f2ede4;
     --muted: #9d9488;
     --accent: #e0874a;
-    --font: "Lexend";
-    --space: clamp(1rem, 5vw, 4rem);
+    --font: "Lexend Variable", sans-serif;
+    --space: clamp(1rem, 5vw, 4rem);    
 }
 
 body {

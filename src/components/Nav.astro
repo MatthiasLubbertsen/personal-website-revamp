@@ -28,11 +28,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
         top: 0;
         left: 0;
         z-index: 10;
+        border-bottom: none;
     }
 
     .links {
         display: flex;
-        gap: 10px;
+        gap: 25px;
     }
 
     .name, .links a {

@@ -6,6 +6,9 @@ on:
     tags: ["v*"]
   pull_request:
     branches: ["main"]
+  # nightly rebuild so build-time data (stats etc.) stays fresh. times are UTC.
+  schedule:
+    - cron: "17 2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -53,5 +56,6 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: CACHE_BUST=${{ github.run_id }}-${{ github.run_attempt }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

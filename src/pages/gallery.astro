@@ -11,7 +11,7 @@ const sizes = photos.map((photo) => ({
     width: photo.data.image.width,
     height: photo.data.image.height,
 }));
-  
+
 const layout = justifiedLayout(sizes, {
     containerWidth: 1200,
     targetRowHeight: 300,
@@ -34,7 +34,6 @@ const layout = justifiedLayout(sizes, {
     .gallery {
         position: relative;
         margin: 0 var(--space) var(--space) var(--space);
-
     }
 
     .gallery img {
@@ -46,6 +45,15 @@ const layout = justifiedLayout(sizes, {
 
     .gallery a {
         position: absolute;
+        overflow: hidden;
+    }
+
+    .gallery a img {
+        transition: scale 0.3s ease;
+    }
+
+    .gallery a img:hover {
+        scale: 1.05;
     }
 </style>
 
@@ -58,14 +66,14 @@ const layout = justifiedLayout(sizes, {
         class="gallery"
         style={`aspect-ratio: 1200 / ${layout.containerHeight}`}
     >
-        { photos.map((photo, i) => {
+        {photos.map((photo, i) => {
             const box = layout.boxes[i];
             return (
                 <a
                     href={`/gallery/${photo.id}`}
                     style={`left: ${(box.left / 1200) * 100}%; width: ${(box.width / 1200) * 100}%; top: ${(box.top / layout.containerHeight) * 100}%; height: ${(box.height / layout.containerHeight) * 100}%;`}
                 >
-                    <Image src={photo.data.image} alt={photo.data.title} />
+                  <Image src={photo.data.image} alt={photo.data.title}     widths={[400, 800, 1200, 1920]} sizes={`${(box.width / 1200) * 100}vw`}/>
                 </a>
             );
         })}

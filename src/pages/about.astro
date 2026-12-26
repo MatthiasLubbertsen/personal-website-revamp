@@ -4,11 +4,22 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import { Image } from 'astro:assets'
 
 import { photoToday } from "../lib/photoToday.js";
+import { encode } from "astro:schema";
 
+async function stat(url) {
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`${url} did errory error (${r.status})`);
+    return await r.json();
+  } catch (error) {
+      console.error(`aw error: ${error}`)
+      return null;
+  }
+}
 
-const hours = await fetch("https://api.matthiaz.dev/hackatime").then((r) => r.json());
-const tickets = await fetch("https://api.matthiaz.dev/nephthys").then((r) => r.json());
-const messages = await fetch("https://api.matthiaz.dev/slack/total").then((r) => r.json());
+const hours = (await stat("https://api.matthiaz.dev/hackatime")).h;
+const tickets = (await stat("https://api.matthiaz.dev/nephthys")).total;
+const messages = (await stat("https://api.matthiaz.dev/slack/total")).formatted;
 ---
 
 <style>
@@ -83,7 +94,7 @@ const messages = await fetch("https://api.matthiaz.dev/slack/total").then((r) =>
             </div>
             <div class="stats">
                 <div class="stat tickets">
-                    <h2>{tickets.total}+</h2>
+                    <h2>{tickets}+</h2>
                     <p>
                         support tickets resolved for&nbsp;
                         <a href="https://hackclub.com/programs">
@@ -92,14 +103,14 @@ const messages = await fetch("https://api.matthiaz.dev/slack/total").then((r) =>
                     </p>
                 </div>
                 <div class="stat hours">
-                    <h2>{hours.h}h+</h2>
+                    <h2>{hours}h+</h2>
                     <p>
                         coded on&nbsp;
                         <a href="https://hackatime.hackclub.com">Hackatime</a>
                     </p>
                 </div>
                 <div class="stat messages">
-                    <h2>{messages.formatted}+</h2>
+                    <h2>{messages}+</h2>
                     <p>
                         messages sent in the&nbsp;
                         <a href="https://hackclub.com">Hack Club</a>&nbsp;

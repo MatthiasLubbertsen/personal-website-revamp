@@ -1,15 +1,13 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import ButtonLink from "../components/ButtonLink.astro";
+import { photoToday } from "../lib/photoToday.js";
 
-import { getCollection } from "astro:content";
-const photos = await getCollection("photos");
 import { getImage } from "astro:assets"
 
-const randomPhoto = photos[Math.floor(Math.random() * photos.length)];
 
 const bg = await getImage ({
-  src: randomPhoto.data.image,
+  src: photoToday.data.image,
   width: 1920,
   format: "webp"
 });

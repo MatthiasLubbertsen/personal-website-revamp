@@ -3,6 +3,9 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 
 import { Image } from 'astro:assets'
 
+import { photoToday } from "../lib/photoToday.js";
+
+
 const hours = await fetch("https://api.matthiaz.dev/hackatime").then((r) => r.json());
 const tickets = await fetch("https://api.matthiaz.dev/nephthys").then((r) => r.json());
 const messages = await fetch("https://api.matthiaz.dev/slack/total").then((r) => r.json());
@@ -13,8 +16,7 @@ const messages = await fetch("https://api.matthiaz.dev/slack/total").then((r) =>
         display: flex;
         height: calc(100dvh - 5rem);
     }
-    .photo,
-    .about {
+    .photo {
         width: 50%;
     }
 
@@ -27,7 +29,8 @@ const messages = await fetch("https://api.matthiaz.dev/slack/total").then((r) =>
     }
 
     .about {
-        margin: clamp(1rem, 5vw, 4rem);
+        margin: var(--space);
+        flex: 1;
     }
 
     .about .header .greeting h1 {
@@ -53,7 +56,7 @@ const messages = await fetch("https://api.matthiaz.dev/slack/total").then((r) =>
 <SiteLayout>
     <main class="wrapper">
         <div class="photo">
-            <Image src="https://picsum.photos/id/719/1400/1700.webp" alt="houses, one of matthias's photos" width={1400} height={1700}/>
+            <Image src={photoToday.data.image} alt={photoToday.data.title} width={1400} format="webp" />
         </div>
         <div class="about">
             <div class="header">
@@ -107,11 +110,3 @@ const messages = await fetch("https://api.matthiaz.dev/slack/total").then((r) =>
         </div>
     </main>
 </SiteLayout>
-
-<script>
-
-
-    // document.querySelector(".hours h2")!.textContent = hours.text;
-    // document.querySelector(".tickets h2")!.textContent = `${tickets.total}+`;
-    // document.querySelector(".messages h2")!.innerHTML = messages.formatted;
-</script>
